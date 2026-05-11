@@ -1,0 +1,70 @@
+/* The Joyful Explorer — shared styles */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap");
+
+:root{
+  --background:#f8f4ec;
+  --foreground:#3a342b;
+  --card:#fbf7ef;
+  --muted-foreground:#7a7160;
+  --border:#e2d9c8;
+  --accent:#c0682f;
+  --accent-foreground:#fbf7ef;
+  --ink:#2a241d;
+  --sand:#ede4d1;
+  --cream:#f4ecdc;
+}
+*{box-sizing:border-box;border-color:var(--border);}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--background);
+  color:var(--foreground);
+  font-family:"Inter",system-ui,sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-display{
+  font-family:"Fraunces","Times New Roman",serif;
+  font-weight:400;
+  letter-spacing:-0.015em;
+  margin:0;
+}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+.eyebrow{
+  font-family:"Inter",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:0.22em;
+  font-size:0.72rem;
+  font-weight:500;
+  color:var(--muted-foreground);
+}
+
+/* Custom token utility classes used in markup */
+.bg-background{background:var(--background);}
+.bg-card{background:var(--card);}
+.bg-cream{background:var(--cream);}
+.bg-sand{background:var(--sand);}
+.bg-ink{background:var(--ink);}
+.bg-accent{background:var(--accent);}
+.text-foreground{color:var(--foreground);}
+.text-background{color:var(--background);}
+.text-accent{color:var(--accent);}
+.text-accent-foreground{color:var(--accent-foreground);}
+.text-ink{color:var(--ink);}
+.border-accent{border-color:var(--accent);}
+.border-foreground{border-color:var(--foreground);}
+.border-background{border-color:var(--background);}
+.hover-accent:hover{color:var(--accent);border-color:var(--accent);}
+.hover-bg-accent:hover{background:color-mix(in oklab,var(--accent) 90%,transparent);}
+.hover-fg:hover{background:var(--foreground);color:var(--background);}
+.hover-bg:hover{background:var(--background);color:var(--foreground);}
+
+/* Compass icon decoration */
+.compass{display:inline-block;width:20px;height:20px;border:2px solid var(--accent);border-radius:50%;position:relative;}
+.compass::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;background:var(--accent);transform:translate(-50%,-50%) rotate(45deg);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+
+/* Image hover zoom (used inside .group) */
+.group:hover .zoom{transform:scale(1.05);}
+.group:hover .zoom-lg{transform:scale(1.10);}
+.zoom,.zoom-lg{transition:transform .7s ease;}
+.group:hover .group-hover-accent{color:var(--accent);border-color:var(--accent);}
